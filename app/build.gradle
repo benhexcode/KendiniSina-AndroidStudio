@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kendinisina.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.kendinisina.app"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            // R8: kodu küçültür/karartır, kaynakları temizler. Karartma haritası (mapping.txt)
+            // .aab içine otomatik eklenir; Play Console kilitlenme/ANR kayıtlarını bununla çözer.
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+// Kotlin 1.8+ içinde jdk7/jdk8 sınıfları zaten stdlib'de olduğundan,
+// eski sürümlerin çift sınıf (Duplicate class) hatasına yol açmasını engeller.
+configurations.configureEach {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+}
